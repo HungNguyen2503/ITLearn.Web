@@ -1,0 +1,58 @@
+﻿@model IEnumerable<KhoaHoc>
+
+@{
+    ViewData["Title"] = "Quản lý Khóa học";
+}
+
+<h1>@ViewData["Title"]</h1>
+<p>
+    <button type="button" class="btn btn-success js-render-modal" data-url="@Url.Action("Create")">Thêm Khóa học mới</button>
+</p>
+<table class="table table-bordered table-hover">
+    <thead>
+        <tr>
+            <th>Tên Khóa học</th>
+            <th>Mô tả</th>
+            <th>Thời gian Bắt đầu</th>
+            <th>Thời gian Kết thúc</th>
+            <th>Hành động</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.TenKhoaHoc</td>
+                <td>@item.MoTa</td>
+                <td>@item.ThoiGianBatDau?.ToString("dd/MM/yyyy")</td>
+                <td>@item.ThoiGianKetThuc?.ToString("dd/MM/yyyy")</td>
+                <td>
+                    <button type="button" class="btn btn-primary btn-sm js-render-modal" data-url="@Url.Action("Edit", new { id = item.MaKhoaHoc })">Sửa</button>
+                    <button type="button" class="btn btn-info btn-sm js-render-modal" data-url="@Url.Action("Details", new { id = item.MaKhoaHoc })">Chi tiết</button>
+                    <button type="button" class="btn btn-danger btn-sm js-render-modal" data-url="@Url.Action("Delete", new { id = item.MaKhoaHoc })">Xóa</button>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<div id="modal-placeholder"></div>
+
+@section Scripts {
+    <script>
+        $(function () {
+            var placeholderElement = $('#modal-placeholder');
+            $('body').on('click', '.js-render-modal', function () {
+                var url = $(this).data('url');
+                $.get(url).done(function (data) {
+                    placeholderElement.html(data);
+                    placeholderElement.find('.modal').modal('show');
+                });
+            });
+
+            placeholderElement.on('hidden.bs.modal', '.modal', function () {
+                placeholderElement.empty();
+            });
+        });
+    </script>
+}

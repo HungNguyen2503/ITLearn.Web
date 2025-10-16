@@ -1,0 +1,83 @@
+﻿html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+/* === CSS CHO SIDEBAR === */
+
+/* Bỏ đường viền của header cũ */
+header {
+    border-bottom: none;
+}
+
+/* Định dạng thanh sidebar cố định bên trái */
+.sidebar {
+    position: fixed; /* Cố định trên màn hình */
+    top: 0;
+    left: 0;
+    width: 260px; /* Độ rộng của sidebar */
+    height: 100vh; /* Cao bằng 100% chiều cao màn hình */
+    background-color: #f8f9fa; /* Màu nền xám nhạt */
+    border-right: 1px solid #dee2e6;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column; /* Sắp xếp các mục theo chiều dọc */
+}
+
+/* Phần nội dung chính bên phải */
+.main-content {
+    margin-left: 260px; /* Đẩy nội dung sang phải, bằng độ rộng sidebar */
+    padding: 1.5rem;
+    width: calc(100% - 260px); /* Chiếm phần còn lại của màn hình */
+}
+
+/* Định dạng các mục menu trong sidebar */
+.sidebar .nav-link {
+    color: #343a40;
+    font-size: 1rem;
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.25rem;
+    border-radius: 0.375rem;
+    display: block;
+    text-decoration: none;
+    transition: background-color 0.2s ease-in-out;
+}
+
+    /* Hiệu ứng khi di chuột qua */
+    .sidebar .nav-link:hover {
+        background-color: #e9ecef;
+    }
+
+    /* QUAN TRỌNG: Định dạng cho mục menu đang được chọn (highlight) */
+    .sidebar .nav-link.active {
+        background-color: #0d6efd; /* Màu xanh dương của Bootstrap */
+        color: white;
+        font-weight: 500;
+    }
+
+/* Đẩy phần thông tin người dùng xuống cuối sidebar */
+.sidebar-footer {
+    margin-top: auto; /* Tự động đẩy xuống dưới cùng */
+}
+
+    .sidebar-footer .nav-item {
+        width: 100%;
+    }

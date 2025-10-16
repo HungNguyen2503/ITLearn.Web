@@ -1,0 +1,29 @@
+﻿@* THAY ĐỔI QUAN TRỌNG: Model bây giờ là ThemChuongViewModel *@
+@model ThemChuongViewModel
+
+<div class="modal fade" id="addChuongModal">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form asp-action="ThemChuong" asp-route-id="">
+                <div class="modal-header">
+                    <h4 class="modal-title">Thêm Chương mới</h4>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="alert alert-danger js-error-summary" style="display: none;"></div>
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="MaLopHoc" />
+                    <div class="form-group">
+                        <label asp-for="TenChuong" class="control-label">Tên chương</label>
+                        <input asp-for="TenChuong" class="form-control" />
+                        <span asp-validation-for="TenChuong" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button type="button" class="btn btn-success" data-save="modal">Thêm</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

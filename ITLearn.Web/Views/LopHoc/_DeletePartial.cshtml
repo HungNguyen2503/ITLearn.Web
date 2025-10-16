@@ -1,0 +1,23 @@
+﻿@model LopHoc
+
+<div class="modal fade">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form asp-action="Delete">
+                <div class="modal-header">
+                    <h4 class="modal-title">Xác nhận Xóa</h4>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Bạn có chắc chắn muốn xóa lớp học <strong>@Model.TenLopHoc</strong>?</p>
+                    <p class="text-danger">Lưu ý: Hành động này không thể hoàn tác.</p>
+                </div>
+                <div class="modal-footer">
+                    <input type="hidden" asp-for="MaLopHoc" />
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <input type="submit" value="Xóa" class="btn btn-danger" />
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

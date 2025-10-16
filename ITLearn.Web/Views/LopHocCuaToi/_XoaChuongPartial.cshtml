@@ -1,0 +1,25 @@
+﻿@model Chuong
+
+<div class="modal fade" id="deleteChuongModal">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form asp-action="XoaChuong">
+                <div class="modal-header">
+                    <h4 class="modal-title">Xác nhận Xóa</h4>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="alert alert-danger js-error-summary" style="display: none;"></div>
+                    @Html.AntiForgeryToken()
+                    <p>Bạn có chắc chắn muốn xóa chương <strong>@Model.TenChuong</strong>?</p>
+                    <p class="text-danger">Hành động này không thể hoàn tác.</p>
+                </div>
+                <div class="modal-footer">
+                    <input type="hidden" name="MaChuong" value="@Model.MaChuong" />
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button type="button" class="btn btn-danger" data-save="modal">Xóa</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

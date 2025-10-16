@@ -1,0 +1,103 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - ITLearn.Web</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/ITLearn.Web.styles.css" asp-append-version="true" />
+</head>
+<body>
+    @{
+        // Lấy tên Controller và Action hiện tại để highlight
+        var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+        var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+    }
+
+    <nav class="sidebar">
+        <div>
+            <a class="navbar-brand mb-3" asp-area="" asp-controller="Home" asp-action="Index">ITLearn.Web</a>
+
+            <ul class="navbar-nav flex-grow-1">
+                <li class="nav-item">
+                    <a class="nav-link @(currentController == "Home" ? "active" : "")" asp-controller="Home" asp-action="Index">Trang chủ</a>
+                </li>
+
+                @if (Context.Session.GetString("VaiTro") == "QuanTriVien")
+                {
+                    <li class="nav-item">
+                        <a class="nav-link @(currentController == "GiangVien" ? "active" : "")" asp-controller="GiangVien" asp-action="Index">Quản lý Giảng viên</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link @(currentController == "HocVien" ? "active" : "")" asp-controller="HocVien" asp-action="Index">Quản lý Học viên</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link @(currentController == "KhoaHoc" ? "active" : "")" asp-controller="KhoaHoc" asp-action="Index">Quản lý Khóa học</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link @(currentController == "LopHoc" ? "active" : "")" asp-controller="LopHoc" asp-action="Index">Quản lý Lớp học</a>
+                    </li>
+                }
+                else if (Context.Session.GetString("VaiTro") == "GiangVien")
+                {
+                    <li class="nav-item">
+                        <a class="nav-link @(currentController == "LopHocCuaToi" ? "active" : "")" asp-controller="LopHocCuaToi" asp-action="Index">Lớp học của tôi</a>
+                    </li>
+                }
+            </ul>
+        </div>
+
+        <ul class="navbar-nav sidebar-footer">
+            @if (Context.Session.GetString("TenDangNhap") != null)
+            {
+                <li class="nav-item">
+                    <a class="nav-link" href="#" title="Tài khoản của bạn">Chào, @Context.Session.GetString("TenDangNhap")!</a>
+                </li>
+                <li class="nav-item">
+                    <form class="form-inline" asp-controller="Account" asp-action="Logout" method="post">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="nav-link btn btn-link text-dark w-100 text-start">Đăng xuất</button>
+                    </form>
+                </li>
+            }
+            else
+            {
+                <li class="nav-item">
+                    <a class="nav-link @(currentController == "Account" && currentAction == "Login" ? "active" : "")" asp-controller="Account" asp-action="Login">Đăng nhập</a>
+                </li>
+            }
+        </ul>
+    </nav>
+
+    <div class="main-content">
+        @if (ViewData["Title"] != null)
+        {
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb bg-light p-2 rounded-2">
+                    @if (ViewData["SubTitle"] != null)
+                    {
+                        <li class="breadcrumb-item">
+                            @* Tạo link về trang Index của Controller hiện tại *@
+                            <a asp-controller="@ViewContext.RouteData.Values["controller"]?.ToString()" asp-action="Index">@ViewData["Title"]</a>
+                        </li>
+                        <li class="breadcrumb-item active" aria-current="page">@ViewData["SubTitle"]</li>
+                    }
+                    else
+                    {
+                        <li class="breadcrumb-item active" aria-current="page">@ViewData["Title"]</li>
+                    }
+                </ol>
+            </nav>
+        }
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

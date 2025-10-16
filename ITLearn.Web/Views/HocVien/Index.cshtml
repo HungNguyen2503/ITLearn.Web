@@ -1,0 +1,62 @@
+﻿@model IEnumerable<HocVien>
+
+@{
+    ViewData["Title"] = "Quản lý Học viên";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-success">Thêm Học viên mới</a>
+</p>
+<table class="table table-bordered table-hover">
+    <thead>
+        <tr>
+            <th>Họ tên</th>
+            <th>Email</th>
+            <th>Số điện thoại</th>
+            <th>Tên đăng nhập</th>
+            <th>Trạng thái</th>
+            <th>Hành động</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.HoTen</td>
+                <td>@item.Email</td>
+                <td>@item.SoDienThoai</td>
+                <td>@item.TaiKhoan.TenDangNhap</td>
+                <td>@(item.TaiKhoan.TrangThai ? "Hoạt động" : "Bị khóa")</td>
+                <td>
+                    <button type="button" class="btn btn-primary btn-sm js-render-modal" data-url="@Url.Action("Edit", new { id = item.MaHocVien })">Sửa</button>
+                    <button type="button" class="btn btn-info btn-sm js-render-modal" data-url="@Url.Action("Details", new { id = item.MaHocVien })">Chi tiết</button>
+                    <button type="button" class="btn btn-danger btn-sm js-render-modal" data-url="@Url.Action("Delete", new { id = item.MaHocVien })">Xóa</button>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<div id="modal-placeholder"></div>
+
+@section Scripts {
+    <script>
+        // Đoạn script AJAX để mở modal, giữ nguyên như cũ
+        $(function () {
+            var placeholderElement = $('#modal-placeholder');
+            $('body').on('click', '.js-render-modal', function () {
+                var url = $(this).data('url');
+                $.get(url).done(function (data) {
+                    placeholderElement.html(data);
+                    placeholderElement.find('.modal').modal('show');
+                });
+            });
+
+            placeholderElement.on('hidden.bs.modal', '.modal', function () {
+                placeholderElement.empty();
+            });
+        });
+    </script>
+}

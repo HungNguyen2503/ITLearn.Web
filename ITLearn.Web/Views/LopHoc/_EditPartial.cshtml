@@ -1,0 +1,28 @@
+﻿@model LopHocViewModel
+<div class="modal fade">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <form asp-action="Edit">
+                <div class="modal-header"><h4 class="modal-title">Sửa Lớp học</h4><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+                <div class="modal-body">
+                    <input type="hidden" asp-for="MaLopHoc" />
+                    <div class="form-group mb-2"><label asp-for="TenLopHoc" class="control-label">Tên lớp học</label><input asp-for="TenLopHoc" class="form-control" /><span asp-validation-for="TenLopHoc" class="text-danger"></span></div>
+                    <div class="form-group mb-2"><label asp-for="MoTa" class="control-label">Mô tả</label><textarea asp-for="MoTa" class="form-control"></textarea></div>
+                    <div class="form-group mb-2">
+                        <label asp-for="TrangThai" class="control-label">Trạng thái</label>
+                        <select asp-for="TrangThai" class="form-select">
+                            <option value="Đang chờ">Đang chờ</option>
+                            <option value="Đang hoạt động">Đang hoạt động</option>
+                            <option value="Kết thúc">Kết thúc</option>
+                            <option value="Đã hủy">Đã hủy</option>
+                        </select>
+                        <span asp-validation-for="TrangThai" class="text-danger"></span>
+                    </div>
+                    <div class="form-group mb-2"><label asp-for="MaKhoaHoc" class="control-label">Khóa học</label><select asp-for="MaKhoaHoc" class="form-control" asp-items="@Model.DanhSachKhoaHoc"></select><span asp-validation-for="MaKhoaHoc" class="text-danger"></span></div>
+                    <div class="form-group mb-2"><label asp-for="MaGiangVien" class="control-label">Giảng viên</label><select asp-for="MaGiangVien" class="form-control" asp-items="@Model.DanhSachGiangVien"></select><span asp-validation-for="MaGiangVien" class="text-danger"></span></div>
+                </div>
+                <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button><input type="submit" value="Lưu" class="btn btn-primary" /></div>
+            </form>
+        </div>
+    </div>
+</div>

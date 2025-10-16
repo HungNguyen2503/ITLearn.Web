@@ -1,0 +1,69 @@
+﻿@model IEnumerable<GiangVien>
+
+@{
+    ViewData["Title"] = "Quản lý Giảng viên";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-success">Thêm Giảng viên mới</a>
+</p>
+<table class="table table-bordered table-hover">
+    <thead>
+        <tr>
+            <th>Họ tên</th>
+            <th>Email</th>
+            <th>Số điện thoại</th>
+            <th>Tên đăng nhập</th>
+            <th>Trạng thái</th>
+            <th>Hành động</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.HoTen)</td>
+                <td>@Html.DisplayFor(modelItem => item.Email)</td>
+                <td>@Html.DisplayFor(modelItem => item.SoDienThoai)</td>
+                <td>@Html.DisplayFor(modelItem => item.TaiKhoan.TenDangNhap)</td>
+                <td>
+                    @(item.TaiKhoan.TrangThai ? "Hoạt động" : "Bị khóa")
+                </td>
+                <td>
+                    <button type="button" class="btn btn-primary btn-sm js-render-modal" data-url="@Url.Action("Edit", new { id = item.MaGiangVien })">Sửa</button>
+                    <button type="button" class="btn btn-info btn-sm js-render-modal" data-url="@Url.Action("Details", new { id = item.MaGiangVien })">Chi tiết</button>
+                    <button type="button" class="btn btn-danger btn-sm js-render-modal" data-url="@Url.Action("Delete", new { id = item.MaGiangVien })">Xóa</button>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+<div id="modal-placeholder"></div>
+@section Scripts {
+    <script>
+        $(function () {
+            var placeholderElement = $('#modal-placeholder');
+
+            // Gắn sự kiện click cho tất cả các nút có class 'js-render-modal'
+            $('.js-render-modal').on('click', function () {
+                var url = $(this).data('url'); // Lấy URL từ thuộc tính data-url
+
+                // Gửi yêu cầu GET đến URL để lấy nội dung Partial View
+                $.get(url).done(function (data) {
+                    // Đưa nội dung HTML nhận được vào placeholder
+                    placeholderElement.html(data);
+                    // Tìm modal trong nội dung vừa nhận và hiển thị nó
+                    placeholderElement.find('.modal').modal('show');
+                });
+            });
+
+            // Xử lý sự kiện sau khi modal bị đóng
+            placeholderElement.on('hidden.bs.modal', '.modal', function () {
+                // Xóa nội dung modal khỏi placeholder để tránh cache
+                placeholderElement.empty();
+            });
+        });
+    </script>
+}

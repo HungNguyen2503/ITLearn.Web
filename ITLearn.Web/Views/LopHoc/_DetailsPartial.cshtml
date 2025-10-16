@@ -1,0 +1,33 @@
+﻿@model LopHoc
+
+<div class="modal fade">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">Chi tiết Lớp học</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <dl class="row">
+                    <dt class="col-sm-4">Tên Lớp học</dt>
+                    <dd class="col-sm-8">@Model.TenLopHoc</dd>
+
+                    <dt class="col-sm-4">Thuộc Khóa học</dt>
+                    <dd class="col-sm-8">@Model.KhoaHoc?.TenKhoaHoc</dd>
+
+                    <dt class="col-sm-4">Giảng viên</dt>
+                    <dd class="col-sm-8">@Model.GiangVien?.HoTen</dd>
+
+                    <dt class="col-sm-4">Trạng thái</dt>
+                    <dd class="col-sm-8">@Model.TrangThai</dd>
+
+                    <dt class="col-sm-4">Mô tả</dt>
+                    <dd class="col-sm-8">@Model.MoTa</dd>
+                </dl>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+            </div>
+        </div>
+    </div>
+</div>

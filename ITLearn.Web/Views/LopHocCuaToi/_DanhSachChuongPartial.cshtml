@@ -1,0 +1,17 @@
+﻿@model IEnumerable<Chuong>
+
+@if (!Model.Any())
+{
+    <p id="thong-bao-trong">Chưa có chương nào trong lớp học này.</p>
+}
+else
+{
+    <div class="list-group">
+        @foreach (var chuong in Model)
+        {
+            <div class="list-group-item">
+                <h5 class="mb-1">@chuong.TenChuong</h5>
+            </div>
+        }
+    </div>
+}

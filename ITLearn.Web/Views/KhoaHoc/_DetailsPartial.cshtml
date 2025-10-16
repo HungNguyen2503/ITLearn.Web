@@ -1,0 +1,21 @@
+﻿@model KhoaHoc
+<div class="modal fade">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header"><h4 class="modal-title">Chi tiết Khóa học</h4><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+            <div class="modal-body">
+                <dl class="row">
+                    <dt class="col-sm-4">Tên khóa học</dt>
+                    <dd class="col-sm-8">@Model.TenKhoaHoc</dd>
+                    <dt class="col-sm-4">Mô tả</dt>
+                    <dd class="col-sm-8">@Model.MoTa</dd>
+                    <dt class="col-sm-4">Bắt đầu</dt>
+                    <dd class="col-sm-8">@Model.ThoiGianBatDau?.ToString("dd/MM/yyyy")</dd>
+                    <dt class="col-sm-4">Kết thúc</dt>
+                    <dd class="col-sm-8">@Model.ThoiGianKetThuc?.ToString("dd/MM/yyyy")</dd>
+                </dl>
+            </div>
+            <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button></div>
+        </div>
+    </div>
+</div>

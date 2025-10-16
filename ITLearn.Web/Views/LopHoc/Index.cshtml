@@ -1,0 +1,38 @@
+﻿@model IEnumerable<LopHoc>
+@{
+    ViewData["Title"] = "Quản lý Lớp học";
+}
+
+<h1>@ViewData["Title"]</h1>
+<p><button type="button" class="btn btn-success js-render-modal" data-url="@Url.Action("Create")">Thêm Lớp học mới</button></p>
+<table class="table table-bordered table-hover">
+    <thead>
+        <tr>
+            <th>Tên Lớp học</th>
+            <th>Thuộc Khóa học</th>
+            <th>Giảng viên</th>
+            <th>Trạng thái</th>
+            <th>Hành động</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.TenLopHoc</td>
+                <td>@item.KhoaHoc?.TenKhoaHoc</td>
+                <td>@item.GiangVien?.HoTen</td>
+                <td>@item.TrangThai</td>
+                <td>
+                    <button type="button" class="btn btn-primary btn-sm js-render-modal" data-url="@Url.Action("Edit", new { id = item.MaLopHoc })">Sửa</button>
+                    <button type="button" class="btn btn-info btn-sm js-render-modal" data-url="@Url.Action("Details", new { id = item.MaLopHoc })">Chi tiết</button>
+                    <button type="button" class="btn btn-danger btn-sm js-render-modal" data-url="@Url.Action("Delete", new { id = item.MaLopHoc })">Xóa</button>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+<div id="modal-placeholder"></div>
+@section Scripts {
+    <script src="~/js/modal-handler.js"></script>
+}

@@ -1,0 +1,29 @@
+﻿@model Chuong
+
+<div class="modal fade" id="editChuongModal">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form asp-action="SuaChuong">
+                <div class="modal-header">
+                    <h4 class="modal-title">Sửa Tên Chương</h4>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="alert alert-danger js-error-summary" style="display: none;"></div>
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="MaChuong" />
+                    <input type="hidden" asp-for="MaLopHoc" />
+                    <div class="form-group">
+                        <label asp-for="TenChuong" class="control-label">Tên chương</label>
+                        <input asp-for="TenChuong" class="form-control" />
+                        <span asp-validation-for="TenChuong" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button type="button" class="btn btn-primary" data-save="modal">Lưu</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
